@@ -64,3 +64,19 @@ The nine subnet blocks are inside `10.200.0.0/16`. No two subnet blocks overlap.
 |10.200.32.0/27|          |10.200.32.32/27          |10.200.32.64/27|
 | No internet  |          | No internet  |          | No internet  |
 +--------------+          +--------------+          +--------------+
+
+import ipaddress
+
+blocks = [
+    "10.200.0.0/26", "10.200.0.64/26", "10.200.0.128/26",
+    "10.200.16.0/22", "10.200.20.0/22", "10.200.24.0/22",
+    "10.200.32.0/27", "10.200.32.32/27", "10.200.32.64/27",
+]
+
+networks = [ipaddress.ip_network(block) for block in blocks]
+
+for i, first in enumerate(networks):
+    for second in networks[i + 1:]:
+        assert not first.overlaps(second), f"Overlap: {first} and {second}"
+
+print("No subnet overlaps.")
